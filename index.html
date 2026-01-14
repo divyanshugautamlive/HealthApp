@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="HealthApp - Your AI-powered personal health companion. Get personalized diet plans, track your BMI, and manage daily health tasks with our intelligent wellness platform.">
+    <title>HealthApp | AI-Powered Health & Wellness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">
+                <span class="logo-icon">💚</span>
+                <span class="logo-text">HealthApp</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#dashboard" class="nav-link logged-in-only">Dashboard</a></li>
+                <li><a href="#chat" class="nav-link">AI Coach</a></li>
+                <li><a href="#bmi" class="nav-link">BMI Calculator</a></li>
+                <li><a href="#tasks" class="nav-link">Tasks</a></li>
+                <li><a href="#diet" class="nav-link">Diet Plan</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+            </ul>
+
+            <!-- Auth Buttons (shown when logged out) -->
+            <div class="auth-buttons logged-out-only" id="authButtons">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="signup.html" class="btn-signup">Sign Up</a>
+            </div>
+
+            <!-- User Profile (shown when logged in) -->
+            <div class="user-profile logged-in-only" id="userProfile">
+                <button class="user-avatar-btn" id="userAvatarBtn">
+                    <span class="user-avatar" id="userAvatar">U</span>
+                    <span class="user-name" id="userName">User</span>
+                    <span class="dropdown-arrow">▼</span>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#dashboard" class="dropdown-item">📊 Dashboard</a>
+                    <a href="#chat" class="dropdown-item">🤖 AI Coach</a>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item logout" id="logoutBtn">🚪 Logout</button>
+                </div>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Your Personal <span class="gradient-text">AI Health</span> Companion
+            </h1>
+            <p class="hero-subtitle">
+                No boring forms. Just chat with our AI to get personalized diet plans,
+                track your health goals, and transform your wellness journey.
+            </p>
+            <div class="hero-cta">
+                <a href="#chat" class="btn btn-primary">
+                    <span>Start Chatting</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#bmi" class="btn btn-secondary">Calculate BMI</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Active Users</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Plans Created</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Satisfaction</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (shown when logged in) -->
+    <section class="section dashboard-section logged-in-only" id="dashboard">
+        <div class="container">
+            <div class="dashboard-welcome">
+                <h2 class="welcome-title">Welcome back, <span class="gradient-text" id="dashboardUserName">User</span>!
+                    👋</h2>
+                <p class="welcome-subtitle">Here's your health overview for today</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <span class="card-title">BMI</span>
+                    </div>
+                    <div class="card-value" id="dashboardBmi">--</div>
+                    <div class="card-subtitle" id="dashboardBmiCategory">Complete assessment to see</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">✅</div>
+                        <span class="card-title">Tasks</span>
+                    </div>
+                    <div class="card-value" id="dashboardTasksCompleted">0</div>
+                    <div class="card-subtitle">tasks completed today</div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔥</div>
+                        <span class="card-title">Daily Calories</span>
+                    </div>
+                    <div class="card-value" id="dashboardCalories">--</div>
+                    <div class="card-subtitle">recommended intake</div>
+                </div>
+                <div class="dashboard-card quote-card">
+                    <div class="quote-icon">💪</div>
+                    <p class="quote-text" id="motivationalQuote">"The only bad workout is the one that didn't happen."
+                    </p>
+                    <p class="quote-author">— Daily Motivation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chat Section -->
+    <section class="section chat-section" id="chat">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🤖 AI Health Coach</span>
+                <h2 class="section-title">Chat Your Way to <span class="gradient-text">Better Health</span></h2>
+                <p class="section-subtitle">Our AI understands you. Just have a conversation and get personalized health
+                    insights.</p>
+            </div>
+            <div class="chat-container">
+                <div class="chat-window" id="chatWindow">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Messages will be inserted here -->
+                    </div>
+                    <div class="typing-indicator" id="typingIndicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..."
+                        autocomplete="off">
+                    <button class="chat-send-btn" id="chatSendBtn" aria-label="Send message">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" data-message="Start my health assessment">🏥 Health
+                        Assessment</button>
+                    <button class="quick-action-btn" data-message="I want to lose weight">⚖️ Weight Loss</button>
+                    <button class="quick-action-btn" data-message="Help me build muscle">💪 Build Muscle</button>
+                    <button class="quick-action-btn" data-message="I need a diet plan">🥗 Diet Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI Calculator Section -->
+    <section class="section bmi-section" id="bmi">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">📊 Health Metrics</span>
+                <h2 class="section-title">Know Your <span class="gradient-text">BMI</span></h2>
+                <p class="section-subtitle">Understanding your Body Mass Index is the first step to a healthier you.</p>
+            </div>
+            <div class="bmi-container">
+                <div class="bmi-card">
+                    <div class="bmi-inputs">
+                        <div class="input-group">
+                            <label for="weight">Weight</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="weight" placeholder="70" min="20" max="300">
+                                <select id="weightUnit">
+                                    <option value="kg">kg</option>
+                                    <option value="lbs">lbs</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="height">Height</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="height" placeholder="175" min="100" max="250">
+                                <select id="heightUnit">
+                                    <option value="cm">cm</option>
+                                    <option value="ft">ft</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-full" id="calculateBmi">Calculate BMI</button>
+                    </div>
+                    <div class="bmi-result" id="bmiResult">
+                        <div class="bmi-gauge">
+                            <svg viewBox="0 0 200 120" class="gauge-svg">
+                                <defs>
+                                    <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#14b8a6" />
+                                        <stop offset="35%" style="stop-color:#22c55e" />
+                                        <stop offset="65%" style="stop-color:#eab308" />
+                                        <stop offset="100%" style="stop-color:#ef4444" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#gaugeGradient)"
+                                    stroke-width="12" stroke-linecap="round" />
+                                <circle id="gaugeIndicator" cx="100" cy="100" r="8" fill="#fff"
+                                    class="gauge-indicator" />
+                            </svg>
+                            <div class="bmi-value" id="bmiValue">--</div>
+                        </div>
+                        <div class="bmi-category" id="bmiCategory">Enter your details above</div>
+                        <div class="bmi-message" id="bmiMessage"></div>
+                    </div>
+                </div>
+                <div class="bmi-info-cards">
+                    <div class="info-card underweight">
+                        <span class="info-range">&lt; 18.5</span>
+                        <span class="info-label">Underweight</span>
+                    </div>
+                    <div class="info-card normal">
+                        <span class="info-range">18.5 - 24.9</span>
+                        <span class="info-label">Normal</span>
+                    </div>
+                    <div class="info-card overweight">
+                        <span class="info-range">25 - 29.9</span>
+                        <span class="info-label">Overweight</span>
+                    </div>
+                    <div class="info-card obese">
+                        <span class="info-range">≥ 30</span>
+                        <span class="info-label">Obese</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Task Management Section -->
+    <section class="section tasks-section" id="tasks">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">✅ Daily Goals</span>
+                <h2 class="section-title">Stay on Track with <span class="gradient-text">Health Tasks</span></h2>
+                <p class="section-subtitle">Set reminders, track habits, and build a healthier routine.</p>
+            </div>
+            <div class="tasks-container">
+                <div class="task-input-container">
+                    <input type="text" class="task-input" id="taskInput" placeholder="Add a new health task...">
+                    <input type="time" class="task-time" id="taskTime">
+                    <button class="btn btn-primary" id="addTaskBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        Add Task
+                    </button>
+                </div>
+                <div class="tasks-stats">
+                    <div class="task-stat">
+                        <span class="task-stat-number" id="totalTasks">0</span>
+                        <span class="task-stat-label">Total Tasks</span>
+                    </div>
+                    <div class="task-stat">
+                        <span class="task-stat-number" id="completedTasks">0</span>
+                        <span class="task-stat-label">Completed</span>
+                    </div>
+                    <div class="task-stat">
+                        <span class="task-stat-number" id="pendingTasks">0</span>
+                        <span class="task-stat-label">Pending</span>
+                    </div>
+                </div>
+                <div class="tasks-list" id="tasksList">
+                    <!-- Tasks will be inserted here -->
+                    <div class="empty-tasks" id="emptyTasks">
+                        <span class="empty-icon">📋</span>
+                        <p>No tasks yet. Add your first health task above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diet Plan Section -->
+    <section class="section diet-section" id="diet">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🥗 Nutrition</span>
+                <h2 class="section-title">Your Personalized <span class="gradient-text">Diet Plan</span></h2>
+                <p class="section-subtitle">Complete the chat to unlock your customized meal recommendations.</p>
+            </div>
+            <div class="diet-container" id="dietContainer">
+                <div class="diet-locked" id="dietLocked">
+                    <div class="locked-icon">🔒</div>
+                    <h3>Diet Plan Locked</h3>
+                    <p>Chat with our AI to complete your health profile and unlock your personalized diet plan.</p>
+                    <a href="#chat" class="btn btn-primary">Start Chat</a>
+                </div>
+                <div class="diet-plan hidden" id="dietPlan">
+                    <div class="diet-summary">
+                        <div class="calorie-ring">
+                            <svg viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)"
+                                    stroke-width="8" />
+                                <circle id="calorieRing" cx="60" cy="60" r="54" fill="none"
+                                    stroke="url(#calorieGradient)" stroke-width="8" stroke-linecap="round"
+                                    stroke-dasharray="339.292" stroke-dashoffset="85" />
+                                <defs>
+                                    <linearGradient id="calorieGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#6366f1" />
+                                        <stop offset="100%" style="stop-color:#14b8a6" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="calorie-info">
+                                <span class="calorie-value" id="dailyCalories">2000</span>
+                                <span class="calorie-label">kcal/day</span>
+                            </div>
+                        </div>
+                        <div class="macro-breakdown">
+                            <div class="macro-item">
+                                <div class="macro-bar protein">
+                                    <div class="macro-fill" style="width: 30%"></div>
+                                </div>
+                                <span class="macro-label">Protein</span>
+                                <span class="macro-value" id="proteinValue">150g</span>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-bar carbs">
+                                    <div class="macro-fill" style="width: 45%"></div>
+                                </div>
+                                <span class="macro-label">Carbs</span>
+                                <span class="macro-value" id="carbsValue">225g</span>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-bar fats">
+                                    <div class="macro-fill" style="width: 25%"></div>
+                                </div>
+                                <span class="macro-label">Fats</span>
+                                <span class="macro-value" id="fatsValue">67g</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="meals-grid" id="mealsGrid">
+                        <!-- Meals will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">💚</span>
+                    <span class="logo-text">HealthApp</span>
+                    <p>Your AI-powered companion for a healthier lifestyle.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#chat">AI Coach</a>
+                    <a href="#bmi">BMI Calculator</a>
+                    <a href="#tasks">Tasks</a>
+                    <a href="#diet">Diet Plan</a>
+                    <a href="about.html">About Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 HealthApp. Made with 💚 for your wellness.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

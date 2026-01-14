@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="About HealthApp - Our mission is to transform lives through accessible, personalized technology. Learn about our team and values.">
+    <title>About Us | HealthApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html#hero" class="logo">
+                <span class="logo-icon">💚</span>
+                <span class="logo-text">HealthApp</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#dashboard" class="nav-link logged-in-only">Dashboard</a></li>
+                <li><a href="index.html#chat" class="nav-link">AI Coach</a></li>
+                <li><a href="index.html#bmi" class="nav-link">BMI Calculator</a></li>
+                <li><a href="index.html#tasks" class="nav-link">Tasks</a></li>
+                <li><a href="index.html#diet" class="nav-link">Diet Plan</a></li>
+                <li><a href="about.html" class="nav-link active">About</a></li>
+            </ul>
+
+            <!-- Auth Buttons (shown when logged out) -->
+            <div class="auth-buttons logged-out-only" id="authButtons">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="signup.html" class="btn-signup">Sign Up</a>
+            </div>
+
+            <!-- User Profile (shown when logged in) -->
+            <div class="user-profile logged-in-only" id="userProfile">
+                <button class="user-avatar-btn" id="userAvatarBtn">
+                    <span class="user-avatar" id="userAvatar">U</span>
+                    <span class="user-name" id="userName">User</span>
+                    <span class="dropdown-arrow">▼</span>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="index.html#dashboard" class="dropdown-item">📊 Dashboard</a>
+                    <a href="index.html#chat" class="dropdown-item">🤖 AI Coach</a>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item logout" id="logoutBtn">🚪 Logout</button>
+                </div>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about-hero">
+        <div class="hero-bg">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Transforming Lives Through <span class="gradient-text">Intelligent Wellness</span>
+            </h1>
+            <p class="hero-subtitle">
+                We believe that everyone deserves access to personalized health guidance. Our mission is to empower you to take control of your well-being with technology that understands you.
+            </p>
+        </div>
+    </section>
+
+    <!-- Our Mission Section -->
+    <section class="section" id="mission">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🚀 Our Mission</span>
+                <h2 class="section-title">Empowering Your <span class="gradient-text">Health Journey</span></h2>
+                <div class="section-subtitle" style="max-width: 800px; margin: 0 auto; text-align: left; margin-top: 2rem;">
+                    <p style="margin-bottom: 1.5rem;">
+                        At HealthApp, we are committed to making comprehensive health management accessible, personalized, and effective for everyone. In a world where health information can be overwhelming and generic, we strive to cut through the noise with data-driven insights tailored specifically to you.
+                    </p>
+                    <p>
+                        We believe that technology should be an enabler, not a barrier. By leveraging advanced AI and intuitive design, we provide tools that fit seamlessly into your daily life, helping you build sustainable habits and achieve your long-term wellness goals. Whether you're looking to lose weight, build muscle, or simply feel better every day, we're here to support every step of your journey.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Offer Section -->
+    <section class="section" id="offerings">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">✨ What We Offer</span>
+                <h2 class="section-title">Comprehensive <span class="gradient-text">Wellness Tools</span></h2>
+                <p class="section-subtitle">Everything you need to succeed, all in one place.</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">📊</div>
+                        <span class="card-title">Personalized Tracking</span>
+                    </div>
+                    <div class="card-subtitle" style="margin-top: 1rem;">
+                        Real-time insights into your health metrics, BMI, and daily progress tailored to your unique profile.
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">🎯</div>
+                        <span class="card-title">Goal Setting</span>
+                    </div>
+                    <div class="card-subtitle" style="margin-top: 1rem;">
+                        Set achievable milestones for weight, fitness, and habits, and watch as you crush them one by one.
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">🤖</div>
+                        <span class="card-title">AI Health Coach</span>
+                    </div>
+                    <div class="card-subtitle" style="margin-top: 1rem;">
+                        24/7 access to our intelligent assistant for instant advice, motivation, and answers to your health questions.
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">🥗</div>
+                        <span class="card-title">Smart Diet Plans</span>
+                    </div>
+                    <div class="card-subtitle" style="margin-top: 1rem;">
+                        Evidence-based nutrition guides generated specifically for your dietary preferences and health goals.
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">🔒</div>
+                        <span class="card-title">Secure Data</span>
+                    </div>
+                    <div class="card-subtitle" style="margin-top: 1rem;">
+                        Your health data is private and secure. We use industry-standard encryption to protect your personal information.
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-icon">✅</div>
+                        <span class="card-title">Daily Habits</span>
+                    </div>
+                    <div class="card-subtitle" style="margin-top: 1rem;">
+                        Build lasting change with our intuitive task manager that helps you stay consistent with your routine.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="section" id="values" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">💎 Our Values</span>
+                <h2 class="section-title">What Drives <span class="gradient-text">Us</span></h2>
+            </div>
+            <div class="bmi-info-cards" style="justify-content: center; gap: 2rem;">
+                <div class="info-card normal" style="flex: 1; min-width: 250px; max-width: 300px; text-align: center; padding: 2rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🛡️</div>
+                    <span class="info-label" style="font-size: 1.2rem; margin-bottom: 0.5rem; display: block;">Privacy First</span>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Your trust is paramount. We prioritize the security and confidentiality of your health data above all else.</p>
+                </div>
+                <div class="info-card normal" style="flex: 1; min-width: 250px; max-width: 300px; text-align: center; padding: 2rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">👥</div>
+                    <span class="info-label" style="font-size: 1.2rem; margin-bottom: 0.5rem; display: block;">User-Centric</span>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">We design with empathy, putting your needs and experience at the heart of every feature we build.</p>
+                </div>
+                <div class="info-card normal" style="flex: 1; min-width: 250px; max-width: 300px; text-align: center; padding: 2rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🧪</div>
+                    <span class="info-label" style="font-size: 1.2rem; margin-bottom: 0.5rem; display: block;">Scientific Accuracy</span>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;"> our advice and tools are grounded in proven scientific research and medical best practices.</p>
+                </div>
+                <div class="info-card normal" style="flex: 1; min-width: 250px; max-width: 300px; text-align: center; padding: 2rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">♿</div>
+                    <span class="info-label" style="font-size: 1.2rem; margin-bottom: 0.5rem; display: block;">Accessibility</span>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Health is for everyone. We strive to make our platform inclusive and usable for all individuals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team/Vision Section -->
+    <section class="section" id="vision">
+        <div class="container">
+            <div class="dashboard-welcome" style="text-align: center;">
+                <h2 class="welcome-title">Our Vision for the <span class="gradient-text">Future</span></h2>
+                <p class="welcome-subtitle" style="max-width: 700px; margin: 1.5rem auto;">
+                    We envision a world where preventative healthcare is proactive, personalized, and seamlessly integrated into daily life. Our team of engineers, data scientists, and health experts is dedicated to pushing the boundaries of what's possible in digital health, making expert-level guidance accessible to everyone, everywhere.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section" id="cta">
+        <div class="container">
+            <div class="hero-content" style="margin: 0 auto;">
+                <h2 class="hero-title" style="font-size: 2.5rem;">Ready to Transform Your Health?</h2>
+                <div class="hero-cta">
+                    <a href="index.html#chat" class="btn btn-primary">
+                        <span>Get Started Now</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a href="tel:+1234567890" class="btn btn-secondary" onclick="alert('Demo: Initiating call to support team...'); return false;">
+                        <span>📞 Book a Free Consultation Call</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">💚</span>
+                    <span class="logo-text">HealthApp</span>
+                    <p>Your AI-powered companion for a healthier lifestyle.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html#chat">AI Coach</a>
+                    <a href="index.html#bmi">BMI Calculator</a>
+                    <a href="index.html#tasks">Tasks</a>
+                    <a href="index.html#diet">Diet Plan</a>
+                    <a href="about.html">About Us</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 HealthApp. Made with 💚 for your wellness.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
